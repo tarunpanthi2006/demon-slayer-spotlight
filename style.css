@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    background-color: #050505;
+    /* Use a custom crosshair to add to the cinematic feel, with a fallback to crosshair */
+    cursor: crosshair; 
+}
+
+.container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+.layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    pointer-events: none; /* Crucial so it doesn't block pointer events */
+}
+
+.bottom-layer {
+    background-image: url('assets/demon_slayer_cast.png');
+    filter: brightness(0.7) contrast(1.2); /* Enhance the moody atmosphere */
+}
+
+/* Optional overlay to make the bottom layer even darker to pop the fire */
+.bottom-layer::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, transparent, rgba(0, 0, 0, 0.6));
+}
+
+/* The wrapper is our "flashlight", it moves */
+.spotlight-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    will-change: transform;
+    
+    /* The mask stays static on the wrapper, we just translate the wrapper */
+    -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 65%);
+    mask-image: radial-gradient(circle at center, black 35%, transparent 65%);
+}
+
+/* The fire layer sits inside the wrapper and counter-translates */
+.fire-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: url('assets/tanjiro_fire.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    will-change: transform;
+    filter: saturate(1.2) contrast(1.1);
+}
+
+.title-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none; /* Don't block the mouse */
+    z-index: 10;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(3rem, 8vw, 6rem); /* Responsive typography */
+    color: rgba(255, 245, 230, 0.95);
+    text-transform: uppercase;
+    letter-spacing: clamp(10px, 3vw, 25px);
+    text-align: center;
+    line-height: 1.2;
+    /* Cinematic glowing text shadow */
+    text-shadow: 
+        0 0 10px rgba(255, 50, 0, 0.6), 
+        0 0 30px rgba(255, 100, 0, 0.8),
+        0 0 60px rgba(255, 150, 0, 0.5),
+        2px 2px 4px rgba(0, 0, 0, 0.8);
+    
+    animation: fire-pulse 3s infinite alternate ease-in-out;
+}
+
+@keyframes fire-pulse {
+    0% {
+        text-shadow: 
+            0 0 10px rgba(255, 50, 0, 0.6), 
+            0 0 30px rgba(255, 100, 0, 0.8),
+            0 0 60px rgba(255, 150, 0, 0.5),
+            2px 2px 4px rgba(0, 0, 0, 0.8);
+        transform: scale(1);
+    }
+    100% {
+        text-shadow: 
+            0 0 15px rgba(255, 50, 0, 0.8), 
+            0 0 45px rgba(255, 100, 0, 1),
+            0 0 80px rgba(255, 200, 0, 0.6),
+            2px 2px 4px rgba(0, 0, 0, 0.8);
+        transform: scale(1.02);
+    }
+}
